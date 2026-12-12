@@ -193,13 +193,11 @@ nav.main-links a:hover { color: #545b3f; }
 
 .redirect-note { margin: 0; color: var(--muted); font-size: 13px; }
 
-@media (prefers-reduced-motion: no-preference) {
-    nav.main-links a { transition: color 150ms ease; }
-    .not-found .main-links a, .social-links a { transition: text-decoration-color 150ms ease; }
-    .wallpaper-image > img { animation: wallpaper-in 420ms ease-out backwards; }
-    .wallpaper-caption summary::after { transition: transform 150ms ease; }
-    .wallpaper-caption details[open] .wallpaper-details { animation: caption-in 160ms ease-out; }
-}
+nav.main-links a { transition: color 150ms ease; }
+.not-found .main-links a, .social-links a { transition: text-decoration-color 150ms ease; }
+.wallpaper-image > img { animation: wallpaper-in 420ms ease-out backwards; }
+.wallpaper-caption summary::after { transition: transform 150ms ease; }
+.wallpaper-caption details[open] .wallpaper-details { animation: caption-in 160ms ease-out; }
 
 @keyframes wallpaper-in {
     from { opacity: 0; }
