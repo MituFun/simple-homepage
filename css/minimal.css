@@ -51,6 +51,8 @@ a:focus-visible, summary:focus-visible { outline: 2px solid #545b3f; outline-off
     padding-block: clamp(40px, 7vh, 76px);
 }
 
+.profile { text-align: center; }
+
 h1 {
     margin: 0;
     font: 400 clamp(62px, 7.1vw, 112px) / .98 "Source Serif 4", "Noto Sans SC", serif;
@@ -58,7 +60,7 @@ h1 {
 }
 
 .prayer {
-    margin: 29px 0 35px;
+    margin: 29px auto 35px;
     max-width: 33ch;
     color: #454238;
     font: 400 clamp(17px, 1.5vw, 21px) / 1.57 "Source Serif 4", "Noto Sans SC", serif;
@@ -70,6 +72,7 @@ h1 {
     margin-top: 13px;
     color: var(--muted);
     font-size: 15px;
+    text-align: right;
 }
 
 .main-links, .social-links {
@@ -78,16 +81,18 @@ h1 {
     flex-wrap: wrap;
     column-gap: clamp(20px, 2.4vw, 34px);
     row-gap: 4px;
+    width: min(100%, 280px);
+    margin-inline: auto;
 }
 
 .main-links { border-top: 1px solid var(--rule); padding-top: 11px; }
+.not-found .main-links { flex-direction: column; }
 
 .profile nav {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(6rem, 1.15fr);
     justify-items: center;
     gap: 0 12px;
-    width: min(100%, 280px);
 }
 
 .profile nav a {
