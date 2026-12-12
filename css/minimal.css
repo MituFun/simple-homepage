@@ -1,0 +1,204 @@
+@font-face {
+    font-family: "Source Serif 4";
+    src: url("../assets/fonts/source-serif-4-regular.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Source Serif 4";
+    src: url("../assets/fonts/source-serif-4-italic.woff2") format("woff2");
+    font-style: italic;
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Noto Sans SC";
+    src: url("../assets/fonts/noto-sans-sc.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: swap;
+}
+
+:root {
+    color-scheme: light;
+    color: #272622;
+    background: #f6f4ee;
+    font-family: "Noto Sans SC", sans-serif;
+    font-synthesis: none;
+    --muted: #625f55;
+    --rule: #d6d2c6;
+    --gutter: clamp(24px, 6vw, 88px);
+    --page-width: 1312px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; padding-inline: var(--gutter); }
+a { color: inherit; text-underline-offset: .22em; }
+a:focus-visible, summary:focus-visible { outline: 2px solid #545b3f; outline-offset: 4px; }
+
+.homepage {
+    display: grid;
+    grid-template-columns: minmax(240px, .77fr) minmax(0, 1.23fr);
+    align-items: center;
+    gap: clamp(40px, 7vw, 112px);
+    min-height: 100svh;
+    max-width: var(--page-width);
+    margin-inline: auto;
+    padding-block: clamp(40px, 7vh, 76px);
+}
+
+h1 {
+    margin: 0;
+    font: 400 clamp(62px, 7.1vw, 112px) / .98 "Source Serif 4", "Noto Sans SC", serif;
+    letter-spacing: -.055em;
+}
+
+.prayer {
+    margin: 29px 0 35px;
+    max-width: 33ch;
+    color: #454238;
+    font: 400 clamp(17px, 1.5vw, 21px) / 1.57 "Source Serif 4", "Noto Sans SC", serif;
+}
+
+.prayer p { margin: 0; }
+.prayer cite {
+    display: block;
+    margin-top: 13px;
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.main-links, .social-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    column-gap: clamp(20px, 2.4vw, 34px);
+    row-gap: 4px;
+}
+
+.main-links { border-top: 1px solid var(--rule); padding-top: 11px; }
+
+.profile nav {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(6rem, 1.15fr);
+    gap: 0 12px;
+    width: min(100%, 280px);
+}
+
+.profile nav a {
+    width: fit-content;
+    max-width: 100%;
+}
+.main-links a, .social-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    text-decoration-color: transparent;
+}
+
+.main-links a { font-size: 15px; font-weight: 650; }
+.social-links a { font-size: 13px; color: var(--muted); }
+nav.main-links a { text-decoration: none; }
+nav.main-links a:hover { color: #545b3f; }
+.not-found .main-links a:hover, .not-found .main-links a:focus-visible,
+.social-links a:hover, .social-links a:focus-visible { text-decoration-color: currentColor; }
+
+.wallpaper { position: relative; margin: 0; min-width: 0; }
+
+.wallpaper-image {
+    width: 100%;
+    aspect-ratio: 1.1;
+    max-height: 68svh;
+    background: #dfddd3 url("../assets/img/wallpapers/foggy-jetty.jpg") center / cover no-repeat;
+    filter: saturate(.74) contrast(.96) sepia(.06);
+    border-radius: 2px;
+}
+
+.wallpaper-caption {
+    position: absolute;
+    right: 0;
+    left: 0;
+    top: calc(100% + 5px);
+    display: flex;
+    justify-content: flex-end;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.wallpaper-caption details { text-align: right; }
+.wallpaper-caption summary {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 7px;
+    min-height: 34px;
+    list-style: none;
+    cursor: pointer;
+}
+
+.wallpaper-caption summary::-webkit-details-marker { display: none; }
+.wallpaper-caption summary::after {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border: solid currentColor;
+    border-width: 0 1px 1px 0;
+    transform: translateY(-2px) rotate(45deg);
+}
+.wallpaper-caption details[open] summary::after { transform: translateY(2px) rotate(225deg); }
+
+.wallpaper-details {
+    position: absolute;
+    z-index: 1;
+    right: 0;
+    bottom: calc(100% + 15px);
+    width: min(340px, calc(100% - 20px));
+    max-height: 40svh;
+    overflow: auto;
+    padding: 17px 19px;
+    background: #f6f4ee;
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+.wallpaper-details h2 { color: #272622; font-size: 16px; margin: 0 0 6px; }
+.wallpaper-details p { margin: 0 0 8px; line-height: 1.5; }
+
+.error-message {
+    margin: 17px 0 0;
+    font-size: clamp(21px, 2.2vw, 28px);
+    font-weight: 600;
+}
+
+.redirect-note { margin: 0; color: var(--muted); font-size: 13px; }
+
+@media (prefers-reduced-motion: no-preference) {
+    nav.main-links a { transition: color 150ms ease; }
+    .not-found .main-links a, .social-links a { transition: text-decoration-color 150ms ease; }
+    .wallpaper-caption summary::after { transition: transform 150ms ease; }
+    .wallpaper-caption details[open] .wallpaper-details { animation: caption-in 160ms ease-out; }
+}
+
+@keyframes caption-in {
+    from { opacity: 0; transform: translateY(3px); }
+    to { opacity: 1; transform: none; }
+}
+
+@media (max-width: 720px) {
+    .homepage {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        min-height: auto;
+        padding-block: 42px 53px;
+    }
+
+    h1 { font-size: clamp(54px, 15vw, 84px); }
+    .prayer { margin-block: 20px 25px; }
+    .wallpaper-image { aspect-ratio: 1.45; }
+}
