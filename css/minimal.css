@@ -85,6 +85,7 @@ h1 {
 .profile nav {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(6rem, 1.15fr);
+    justify-items: center;
     gap: 0 12px;
     width: min(100%, 280px);
 }
