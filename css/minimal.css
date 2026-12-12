@@ -110,12 +110,22 @@ nav.main-links a:hover { color: #545b3f; }
 .wallpaper { position: relative; margin: 0; min-width: 0; }
 
 .wallpaper-image {
+    position: relative;
     width: 100%;
     aspect-ratio: 1.1;
     max-height: 68svh;
-    background: #dfddd3 url("../assets/img/wallpapers/foggy-jetty.jpg") center / cover no-repeat;
+    overflow: hidden;
+    background: #dfddd3;
     filter: saturate(.74) contrast(.96) sepia(.06);
     border-radius: 2px;
+}
+
+.wallpaper-image img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
 .wallpaper-caption {

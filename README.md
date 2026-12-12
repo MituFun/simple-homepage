@@ -14,4 +14,6 @@
 
 ### 壁纸
 
-页面从本地候选图中随机挑选；404 优先使用当前会话里的同一张图。候选图及其署名在 `assets/json/wallpaper-selection.json`，由维基共享资源图片 API 提供缩略图。修改候选后用 Node.js 20+ 运行 `node assets/js/wallpapers.js`，也可以在 GitHub Actions 手动运行 **Update curated wallpapers**。新增标题或署名时，请同步更新本地 Noto Sans SC 子集字符。
+首页从 `assets/img/wallpapers/` 随机选图，404 页面优先复用当前会话的壁纸。加载期间保留纯色占位，照片和署名在加载完成后显示。
+
+新增壁纸时，将 JPG 文件加入 `assets/img/wallpapers/`，并在 `assets/json/wallpapers.js` 中添加对应的文件 ID、标题、简介、作者和许可。原始照片文件名可在 `assets/json/wallpaper-selection.json` 查阅。新增中文文案时，请同步更新本地 Noto Sans SC 字体子集。

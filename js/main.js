@@ -19,18 +19,19 @@ function showWallpaper(photos) {
     const photo = (isErrorPage && lastPhoto) || pool[Math.floor(Math.random() * pool.length)] || photos[0];
     const url = new URL(photo.id + '.jpg', photoDirectory);
     const wallpaper = new Image();
+    wallpaper.alt = photo.title;
+    wallpaper.fetchPriority = 'high';
 
     wallpaper.addEventListener('load', () => {
-        panel.style.backgroundImage = `url("${url.href}")`;
-        panel.setAttribute('aria-label', photo.title);
+        panel.append(wallpaper);
         caption.querySelector('.wallpaper-title').textContent = photo.title;
         const description = caption.querySelector('.wallpaper-description');
         description.textContent = photo.description || '';
         description.hidden = !description.textContent;
         caption.querySelector('.wallpaper-author').textContent = photo.author;
         const source = caption.querySelector('.wallpaper-source');
-        source.href = photo.source;
-        source.setAttribute('aria-label', '查看原图：' + photo.title);
+        source.href = url.href;
+        source.setAttribute('aria-label', '查看图片：' + photo.title);
         const license = caption.querySelector('.wallpaper-license');
         license.textContent = photo.license;
         license.href = photo.licenseUrl;
@@ -41,7 +42,7 @@ function showWallpaper(photos) {
         } catch {
             // The photo is already visible.
         }
-    });
+    }, { once: true });
     wallpaper.src = url.href;
 }
 
