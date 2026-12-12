@@ -196,8 +196,14 @@ nav.main-links a:hover { color: #545b3f; }
 @media (prefers-reduced-motion: no-preference) {
     nav.main-links a { transition: color 150ms ease; }
     .not-found .main-links a, .social-links a { transition: text-decoration-color 150ms ease; }
+    .wallpaper-image > img { animation: wallpaper-in 420ms ease-out backwards; }
     .wallpaper-caption summary::after { transition: transform 150ms ease; }
     .wallpaper-caption details[open] .wallpaper-details { animation: caption-in 160ms ease-out; }
+}
+
+@keyframes wallpaper-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
 }
 
 @keyframes caption-in {
