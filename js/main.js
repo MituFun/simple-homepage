@@ -2,7 +2,7 @@ const photoDirectory = new URL('../assets/img/wallpapers/', document.currentScri
 
 function showWallpaper(photos) {
     const panel = document.getElementById('panel');
-    const caption = document.querySelector('.wallpaper-caption');
+    const caption = document.querySelector('.wallpaper-caption details');
     if (!panel || !caption || !Array.isArray(photos) || !photos.length) return;
 
     const storageKey = 'selected-wallpaper';
