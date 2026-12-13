@@ -57,6 +57,8 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outli
     padding-block: clamp(40px, 7vh, 76px);
 }
 
+body:not(.not-found) .homepage { min-height: 100dvh; }
+
 .profile { min-width: 0; text-align: center; }
 
 h1 {
@@ -231,11 +233,12 @@ h1 {
 @media (max-width: 720px) {
     .homepage {
         grid-template-columns: minmax(0, 1fr);
+        align-content: start;
         gap: 30px;
-        min-height: auto;
         padding-block: 42px 53px;
     }
 
+    .not-found .homepage { min-height: auto; }
     h1 { font-size: clamp(54px, 15vw, 84px); }
     .prayer { margin-block: 20px 25px; }
     .wallpaper-image { aspect-ratio: 1.45; }
