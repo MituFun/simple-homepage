@@ -43,7 +43,12 @@ function showWallpaper(photos) {
             // The photo is already visible.
         }
     }, { once: true });
+    const ready = new Promise(resolve => {
+        wallpaper.addEventListener('load', resolve, { once: true });
+        wallpaper.addEventListener('error', resolve, { once: true });
+    });
     wallpaper.src = url.href;
+    return ready;
 }
 
-showWallpaper(window.WALLPAPERS);
+window.initialWallpaperReady = showWallpaper(window.WALLPAPERS);

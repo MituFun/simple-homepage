@@ -3,6 +3,51 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+    /* Keep the loading screen independent of the site's fonts and stylesheets. */
+    #page-loading {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 2147483647;
+        place-content: center;
+        justify-items: center;
+        gap: 16px;
+        background: #f6f4ee;
+        color: #272622;
+        font: 400 24px/1.4 "Songti SC", "Noto Serif CJK SC", SimSun, serif;
+    }
+
+    html.page-is-loading #page-loading {
+        display: grid;
+    }
+
+    #page-loading::after {
+        content: "";
+        width: 72px;
+        height: 1px;
+        background: linear-gradient(#545b3f, #545b3f) 0 0 / 24px 1px no-repeat #d6d2c6;
+        animation: page-loading-line 1.4s ease-in-out infinite alternate;
+    }
+
+    @keyframes page-loading-line {
+        to { background-position: 100% 0; }
+    }
+</style>
+<script>
+    (() => {
+        const root = document.documentElement;
+        root.classList.add('page-is-loading');
+        const finish = () => root.classList.remove('page-is-loading');
+        // A stalled resource must not keep the page covered indefinitely.
+        const fallback = setTimeout(finish, 12000);
+        window.addEventListener('load', async () => {
+            await Promise.all([document.fonts?.ready, window.initialWallpaperReady]);
+            clearTimeout(fallback);
+            finish();
+        }, { once: true });
+    })();
+</script>
     <meta name="description" content="MituFun的个人主页">
     <meta name="author" content="MituFun">
     <title>MituFun的个人主页</title>
@@ -16,6 +61,7 @@
     <script defer src="https://admin.mitufun.top/script.js" data-website-id="f936b4d2-049c-4cdd-b7b3-ff77b13de782"></script>
 </head>
 <body>
+    <div id="page-loading" role="status"><span>加载中</span></div>
     <main class="homepage">
         <section class="profile" aria-labelledby="name">
             <h1 id="name">MituFun</h1>
